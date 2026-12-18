@@ -1,0 +1,328 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 21px;
+}
+.stack label,
+.covers h4,
+summary {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+}
+.stack input,
+.stack textarea {
+  display: block;
+  margin-top: 8px;
+  resize: vertical;
+  font-weight: 400;
+}
+.stack input[hidden] {
+  display: none;
+}
+.login {
+  max-width: 1020px;
+  display: grid;
+  grid-template-columns: 48% 42%;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: clamp(50px, 8vh, 100px);
+}
+.loginArt {
+  height: clamp(480px, 65vh, 680px);
+  border-radius: 12px;
+  object-position: 70% center;
+}
+.login h1 {
+  font-size: clamp(44px, 4vw, 60px);
+  margin: 26px 0 12px;
+}
+.login p,
+.confirmText,
+details p {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--sub);
+}
+.login .primary {
+  margin-top: 5px;
+}
+.dashboard {
+  max-width: 1020px;
+}
+.dashTitle {
+  margin: 38px 0 26px;
+}
+.dashControls {
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.dashControls .searchField {
+  max-width: 310px;
+  min-width: 215px;
+}
+.postRow,
+.postRow > a:first-child,
+.actions,
+.toolbar,
+.featureCheck {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.postRow {
+  border-top: 1px solid var(--line);
+  padding: 17px 0;
+}
+.postRow > a:first-child {
+  flex: 1;
+  gap: 19px;
+  min-width: 0;
+}
+.postRow > a:first-child:hover h3 {
+  color: var(--accent);
+}
+.postRow img {
+  max-width: 116px;
+  aspect-ratio: 1.5;
+  border-radius: 6px;
+}
+.postRow h3 {
+  font-size: 25px;
+  margin-bottom: 3px;
+}
+.postRow .icon {
+  flex-shrink: 0;
+}
+.postRow .icon svg {
+  width: 18px;
+}
+.status {
+  margin-top: 4px;
+  color: var(--muted);
+  font: 500 11px var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.status span,
+.danger:hover {
+  color: var(--accent);
+}
+.confirmText {
+  padding: 18px 0 30px;
+}
+.dialogBody .actions {
+  justify-content: flex-end;
+}
+.destructive {
+  background: #b9371c;
+  border-color: #b9371c;
+  color: white;
+}
+[role='alert'],
+.render-error {
+  color: var(--accent) !important;
+  background: var(--soft);
+  border-radius: 6px;
+  padding: 12px;
+  margin: 9px 0;
+  overflow-wrap: anywhere;
+}
+.editor {
+  padding-top: 32px;
+}
+.editor .primary {
+  height: 40px;
+  font-size: 14px;
+}
+.editorStatus {
+  margin: 20px 0 24px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--line);
+}
+.editor .article {
+  max-width: 940px;
+  margin: auto;
+}
+.editGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 4.5%;
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.titleField {
+  background: none;
+  border: none;
+  border-radius: 0;
+  font: 500 clamp(36px, 3.8vw, 60px)/1.2 var(--serif);
+  letter-spacing: -0.04em;
+  padding: 8px 0 0;
+}
+.writingBox {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--paper);
+}
+.writingBox:focus-within {
+  border-color: var(--muted);
+}
+.writingBox textarea {
+  width: 100%;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  height: 52vh;
+  min-height: 290px;
+  padding: 22px;
+  font:
+    400 16px/1.75 ui-monospace,
+    monospace;
+}
+.toolbar {
+  padding: 9px 13px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.toolbar button {
+  display: grid;
+  place-items: center;
+  height: 32px;
+  min-width: 32px;
+  border-radius: 5px;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 0 6px;
+}
+.toolbar button:hover {
+  background: var(--soft);
+}
+.toolbar svg {
+  width: 18px;
+}
+summary {
+  cursor: pointer;
+  width: fit-content;
+}
+details p {
+  margin: 12px 0;
+  font-size: 14px;
+}
+details pre {
+  white-space: pre-wrap;
+}
+.covers > img {
+  aspect-ratio: 1.95;
+  border-radius: 8px;
+  margin: 10px 0;
+}
+.covers > div {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  margin-bottom: 15px;
+}
+.covers > div button {
+  position: relative;
+}
+.covers > div img {
+  aspect-ratio: 1;
+  border-radius: 4px;
+}
+.covers > div svg {
+  background: #141b23cc;
+  color: white;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 20%;
+  border-radius: 4px;
+}
+.featureCheck {
+  border-top: 1px solid var(--line);
+  padding-top: 19px;
+  cursor: pointer;
+}
+.featureCheck input {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+@media (max-width: 930px) {
+  .editGrid {
+    grid-template-columns: minmax(0, 1fr) 245px;
+    gap: 3%;
+  }
+  .editorBar,
+  .actions {
+    flex-wrap: wrap;
+  }
+  .writingBox textarea {
+    font-size: 15px;
+    padding: 15px;
+  }
+}
+@media (max-width: 740px) {
+  .editGrid,
+  .login {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    align-items: stretch;
+  }
+  .login {
+    max-width: 430px;
+  }
+  .loginArt {
+    height: 180px;
+  }
+  .editor .actions {
+    gap: 6px;
+  }
+  .editor .actions button {
+    font-size: 13px;
+    padding: 0 13px;
+    height: 36px;
+  }
+  .editor .actions svg {
+    display: none;
+  }
+  .editor .actions a svg {
+    display: block;
+  }
+  .dashControls .searchField {
+    flex-basis: 100%;
+    max-width: none;
+  }
+  .postRow,
+  .postRow > a:first-child {
+    gap: 6px;
+  }
+  .postRow img {
+    display: none;
+  }
+  .postRow h3 {
+    font-size: 22px;
+  }
+  .postRow small {
+    font-size: 11px;
+  }
+  .postRow .icon {
+    width: 28px;
+  }
+  .toolbar {
+    padding-inline: 7px;
+    gap: 3px;
+  }
+  .toolbar button {
+    min-width: 28px;
+    padding: 0 4px;
+    font-size: 13px;
+  }
+}

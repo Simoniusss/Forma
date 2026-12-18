@@ -1,0 +1,12 @@
+**
+!Dockerfile
+!package.json
+!package-lock.json
+!tsconfig.json
+!vite.config.ts
+!web/
+!web/**
+!server.mjs
+!render.mjs
+!typst.mjs
+!samples.mjs
