@@ -53,20 +53,22 @@ async function save(input, id = randomUUID(), previous) {
   const now = new Date().toISOString()
   const date = previous?.date || (published ? now : null)
   const minutes = Math.max(1, Math.ceil(markdown.split(/\s+/).length / 200))
-  let slug = previous?.slug
-  if (!slug) {
-    const base =
-      title
-        .toLowerCase()
-        .normalize('NFKD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-|-$/g, '') || 'essay'
-    slug = base
-    for (let i = 2; db.prepare('SELECT id FROM posts WHERE slug=?').get(slug); i++) slug = base + '-' + i
-  }
+  const base =
+    title
+      .toLowerCase()
+      .normalize('NFKD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '') || 'essay'
   db.exec('BEGIN IMMEDIATE')
   try {
+    // Resolve the slug inside the transaction so two saves cannot pick the same one.
+    let slug = previous?.slug
+    if (!slug) {
+      slug = base
+      for (let i = 2; db.prepare('SELECT id FROM posts WHERE slug=?').get(slug); i++)
+        slug = base + '-' + i
+    }
     if (published && featured)
       db.exec(
         "UPDATE posts SET featured=0, updated=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE published=1 AND featured=1",
@@ -120,7 +122,7 @@ app.use(
     res.set('Cache-Control', 'no-store')
     if (
       req.method !== 'GET' &&
-      (!req.get('X-Forma') || (req.get('origin') && new URL(req.get('origin')).host !== req.get('host')))
+      (!req.get('X-Forma') || (req.get('origin') && !sameHost(req.get('origin'), req.get('host'))))
     )
       fail(403, 'Request origin rejected.')
     next()
@@ -129,6 +131,13 @@ app.use(
 )
 // Use the configured public origin behind a reverse proxy.
 const origin = (req) => process.env.PUBLIC_ORIGIN || req.protocol + '://' + req.get('host')
+const sameHost = (url, host) => {
+  try {
+    return new URL(url).host === host
+  } catch {
+    return false
+  }
+}
 const escapeText = (text) =>
   text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 app.get('/feed.xml', (req, res) => {
@@ -190,7 +199,12 @@ app.post('/api/session', (req, res) => {
   const { password, setup } = req.body
   if (typeof password !== 'string' || password.length > 256) fail(400, 'Invalid password.')
   const now = Date.now()
-  const recent = (attempts.get(req.ip) || []).filter((t) => t > now - 60000)
+  for (const [ip, times] of attempts) {
+    const kept = times.filter((t) => t > now - 60000)
+    if (kept.length) attempts.set(ip, kept)
+    else attempts.delete(ip)
+  }
+  const recent = attempts.get(req.ip) || []
   if (recent.length >= 8) fail(429, 'Too many attempts. Try again in a minute.')
   attempts.set(req.ip, [...recent, now])
   if (!configured()) {

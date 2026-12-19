@@ -5,10 +5,10 @@ services:
     restart: unless-stopped
     init: true
     ports:
-      - "${BIND_ADDRESS:-127.0.0.1}:${FORMA_PORT:-8080}:8080"
+      - '${BIND_ADDRESS:-127.0.0.1}:${FORMA_PORT:-8080}:8080'
     environment:
-      ADMIN_PASSWORD: "${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env before starting Forma}"
-      PUBLIC_ORIGIN: "${PUBLIC_ORIGIN:-}"
+      ADMIN_PASSWORD: '${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env before starting Forma}'
+      PUBLIC_ORIGIN: '${PUBLIC_ORIGIN:-}'
     volumes:
       - journal-data:/data
     read_only: true

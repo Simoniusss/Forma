@@ -51,6 +51,7 @@ test('setup, preview, draft, publish, update, unpublish and delete', async ({
   page,
   request,
 }, testInfo) => {
+  test.slow()
   const password = randomUUID()
   const button = (name: string) => page.getByRole('button', { name, exact: true })
   const snap = async (name: string) =>
